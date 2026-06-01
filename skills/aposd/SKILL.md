@@ -1,6 +1,6 @@
 ---
 name: aposd
-description: "Design analysis and module decomposition. Use when making design decisions about module boundaries, interfaces, error handling, or naming."
+description: "Always-on design rules for AI coding agents. 15 principles from A Philosophy of Software Design — applies to every task without explicit invocation."
 license: MIT
 in_scope:
   - Design analysis

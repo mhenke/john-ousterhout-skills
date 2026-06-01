@@ -1,6 +1,6 @@
 ---
 name: aposd-audit
-description: "Design audit with countable evidence. Scores 5 dimensions by counting pass-throughs, duplication, doc gaps, naming issues, and exceptions."
+description: "Quantitative design audit. Counts pass-throughs, duplication, doc gaps, naming issues, and exceptions across 5 dimensions, scored 0-4."
 keywords: [design, audit, aposd, refactoring, code-quality, static-analysis]
 scope_max_input: unlimited
 scope_max_output: unlimited

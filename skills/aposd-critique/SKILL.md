@@ -1,6 +1,6 @@
 ---
 name: aposd-critique
-description: "Design critique using APOSD principles. Evaluates complexity, control flow, module depth, and abstraction quality with persona-based walkthroughs."
+description: "Qualitative design review. Two independent personas evaluate your code against 18 APOSD principles and flag top issues by severity."
 keywords: [design, critique, aposd, complexity, module, abstraction, tactical, debt, proactive, review]
 scope_max_input: unlimited
 scope_max_output: unlimited
