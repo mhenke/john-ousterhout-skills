@@ -3,3 +3,5 @@ node_modules/
 .DS_Store
 *.log
 .aposd/
+.agents/
+skills-lock.json
