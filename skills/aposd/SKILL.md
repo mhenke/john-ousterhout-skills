@@ -1,6 +1,6 @@
 ---
 name: aposd
-description: 'Use when making design decisions: module boundaries, interfaces, error handling, naming. Not for one-line fixes.'
+description: "Design analysis and module decomposition. Use when making design decisions about module boundaries, interfaces, error handling, or naming."
 license: MIT
 in_scope:
   - Design analysis

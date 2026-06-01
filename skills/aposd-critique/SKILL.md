@@ -1,6 +1,6 @@
 ---
 name: aposd-critique
-description: Use proactively when evaluating whether code follows APOSD design principles — unexpected complexity, hard-to-follow control flow, or modules that feel shallow. Use for a second opinion on quality, or when suspecting tactical shortcuts. Not for baselining refactoring — use aposd-audit for countable evidence.
+description: "Design critique using APOSD principles. Evaluates complexity, control flow, module depth, and abstraction quality with persona-based walkthroughs."
 keywords: [design, critique, aposd, complexity, module, abstraction, tactical, debt, proactive, review]
 scope_max_input: unlimited
 scope_max_output: unlimited
