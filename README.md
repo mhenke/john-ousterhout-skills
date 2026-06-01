@@ -2,7 +2,7 @@
 
 Behavioral guidelines for AI coding agents inspired by [*A Philosophy of Software Design, 2nd Edition*](https://www.amazon.com/Philosophy-Software-Design-2nd/dp/173210221X) by John Ousterhout (Yaknyam Press, 2021).
 
-Designed for Claude Code, Cursor, OpenCode, Antigravity, and any AI coding agent.
+Designed for Claude Code, OpenCode, Cursor, and any AI coding agent.
 
 ## The Problem
 
@@ -59,24 +59,7 @@ See [docs/output-interpretation.md](docs/output-interpretation.md) for how to in
 npx skills add mhenke/john-ousterhout-skills
 ```
 
-This installs the main skill and all command skills. Works with Claude Code, OpenCode, and other compatible agents.
-
-**Option B: CLAUDE.md (per-project, quick start)**
-
-The 15 behavioral rules in a single file. No command skills or reference docs.
-
-New project:
-```bash
-curl -o CLAUDE.md https://raw.githubusercontent.com/mhenke/john-ousterhout-skills/v0.2.2/CLAUDE.md
-```
-
-Existing project (append):
-```bash
-echo "" >> CLAUDE.md
-curl https://raw.githubusercontent.com/mhenke/john-ousterhout-skills/v0.2.2/CLAUDE.md >> CLAUDE.md
-```
-
-**Option C: Claude Code Plugin**
+**Option B: Claude Code Plugin**
 
 From within Claude Code, add the marketplace and install:
 ```
@@ -84,44 +67,20 @@ From within Claude Code, add the marketplace and install:
 /plugin install john-ousterhout-skills@aposd-skills
 ```
 
-**Option D: Full Install (all skills + reference docs)**
+**Option C: Cursor**
 
-Clone the repo and symlink into your agent's skill directories:
+Copy `.cursor/rules/aposd-guidelines.mdc` into your project's `.cursor/rules/` directory. See [CURSOR.md](CURSOR.md).
+
+**Option D: OpenCode**
+
+Clone the repo and symlink skills into `~/.config/opencode/skills/`:
 
 ```bash
 git clone https://github.com/mhenke/john-ousterhout-skills.git
 cd john-ousterhout-skills
-
-# OpenCode
-ln -s $(pwd)/skills/aposd ~/.agents/skills/aposd
-
-ln -s $(pwd)/skills/aposd-critique ~/.agents/skills/aposd-critique
-ln -s $(pwd)/skills/aposd-audit ~/.agents/skills/aposd-audit
-
-# Claude Code
-ln -s $(pwd)/skills/aposd ~/.claude/skills/aposd
-ln -s $(pwd)/skills/aposd-critique ~/.claude/skills/aposd-critique
-ln -s $(pwd)/skills/aposd-audit ~/.claude/skills/aposd-audit
-
-# Antigravity CLI
-ln -s $(pwd)/skills/aposd ~/.antigravity/skills/aposd
-ln -s $(pwd)/skills/aposd-critique ~/.antigravity/skills/aposd-critique
-ln -s $(pwd)/skills/aposd-audit ~/.antigravity/skills/aposd-audit
-```
-
-**Option E: Cursor**
-
-Copy `.cursor/rules/aposd-guidelines.mdc` into your project's `.cursor/rules/` directory. See [CURSOR.md](CURSOR.md).
-
-**Option F: Codex CLI**
-
-Same approach as other harnesses — symlink into Codex CLI's agent directory:
-
-```bash
-# Codex CLI
-ln -s $(pwd)/skills/aposd ~/.codex/agents/aposd
-ln -s $(pwd)/skills/aposd-critique ~/.codex/agents/aposd-critique
-ln -s $(pwd)/skills/aposd-audit ~/.codex/agents/aposd-audit
+ln -s $(pwd)/skills/aposd ~/.config/opencode/skills/aposd
+ln -s $(pwd)/skills/aposd-critique ~/.config/opencode/skills/aposd-critique
+ln -s $(pwd)/skills/aposd-audit ~/.config/opencode/skills/aposd-audit
 ```
 
 ## How to Know It's Working
