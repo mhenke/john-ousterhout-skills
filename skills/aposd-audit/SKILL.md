@@ -1,6 +1,6 @@
 ---
 name: aposd-audit
-description: Use when you need countable design evidence to justify a refactoring — pass-through method tallies, module depth scores, duplication ratios, and information leakage counts across 5+ dimensions. Not for subjective design judgment — use aposd-critique when code feels wrong but no single violation is individually countable.
+description: Countable design evidence: pass-through tallies, duplication, doc gaps, naming violations, and exceptions across 5 scored dimensions. Not for subjective judgment — use aposd-critique instead.
 keywords: [design, audit, aposd, refactoring, code-quality, static-analysis]
 scope_max_input: unlimited
 scope_max_output: unlimited
@@ -33,6 +33,15 @@ The report is printed to stdout.
 ## Scope
 
 This skill audits a single codebase target per invocation. It measures 5 design dimensions by counting observable constructs — pass-throughs, duplication, documentation gaps, naming issues, and exception patterns. It does not evaluate functional correctness, runtime performance, or test coverage. Each dimension is scored 0-4 from concrete evidence only.
+
+**What this skill does NOT cover:**
+- Functional correctness — does the code produce the right output?
+- Runtime performance — how fast does it execute?
+- Test coverage — are there enough tests?
+- Security vulnerabilities — are there injection flaws or auth gaps?
+- Code style / formatting — does it follow lint rules?
+- Architectural fitness — are you using the right pattern for the job?
+- Business logic completeness — are all requirements implemented?
 
 ## Setup
 
@@ -325,6 +334,25 @@ See [references/troubleshooting.md](references/troubleshooting.md) for common au
 ### Full Audit Workflow
 
 See [examples/full-audit-workflow.sh](examples/full-audit-workflow.sh) for a copy-paste-ready bash script that runs the complete audit pipeline.
+
+### Python: Parse Audit JSON Output
+
+```python
+import json, sys
+
+with open(sys.argv[1]) as f:
+    report = json.load(f)
+
+dimensions = report.get("dimensions", {})
+total = sum(d["score"] for d in dimensions.values())
+print(f"Design Health Score: {total}/20")
+
+for name, dim in dimensions.items():
+    grade = "Excellent" if dim["score"] >= 4 else "Good" if dim["score"] >= 3 else "Acceptable" if dim["score"] >= 2 else "Poor"
+    print(f"  {name}: {dim['score']}/4 ({grade}) — {dim['count']} instances at {dim['locations'][0] if dim['locations'] else 'N/A'}")
+```
+
+Copy this script, point it at the JSON output of `aposd audit --output json`, and it prints a summary.
 
 ### Example Report
 

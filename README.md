@@ -53,7 +53,15 @@ See [docs/output-interpretation.md](docs/output-interpretation.md) for how to in
 
 ## Install
 
-**Option A: CLAUDE.md (per-project, quick start)**
+**Option A (Recommended): npx skills**
+
+```bash
+npx skills add mhenke/john-ousterhout-skills
+```
+
+This installs the main skill and all command skills. Works with Claude Code, OpenCode, and other compatible agents.
+
+**Option B: CLAUDE.md (per-project, quick start)**
 
 The 15 behavioral rules in a single file. No command skills or reference docs.
 
@@ -68,7 +76,7 @@ echo "" >> CLAUDE.md
 curl https://raw.githubusercontent.com/mhenke/john-ousterhout-skills/v0.2.2/CLAUDE.md >> CLAUDE.md
 ```
 
-**Option B: Claude Code Plugin**
+**Option C: Claude Code Plugin**
 
 From within Claude Code, add the marketplace and install:
 ```
@@ -76,9 +84,7 @@ From within Claude Code, add the marketplace and install:
 /plugin install john-ousterhout-skills@aposd-skills
 ```
 
-This installs the main skill and all command skills.
-
-**Option C: Full Install (all skills + reference docs)**
+**Option D: Full Install (all skills + reference docs)**
 
 Clone the repo and symlink into your agent's skill directories:
 
@@ -103,11 +109,11 @@ ln -s $(pwd)/skills/aposd-critique ~/.antigravity/skills/aposd-critique
 ln -s $(pwd)/skills/aposd-audit ~/.antigravity/skills/aposd-audit
 ```
 
-**Option D: Cursor**
+**Option E: Cursor**
 
 Copy `.cursor/rules/aposd-guidelines.mdc` into your project's `.cursor/rules/` directory. See [CURSOR.md](CURSOR.md).
 
-**Option E: Codex CLI**
+**Option F: Codex CLI**
 
 Same approach as other harnesses — symlink into Codex CLI's agent directory:
 

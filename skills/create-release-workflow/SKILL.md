@@ -2,6 +2,8 @@
 name: create-release-workflow
 description: Use when creating a new release — drafting a changelog entry, creating git tags, publishing via GitHub Releases, or updating README install examples to pin to the latest tagged version.
 license: MIT
+metadata:
+  internal: true
 ---
 
 # Release Workflow
