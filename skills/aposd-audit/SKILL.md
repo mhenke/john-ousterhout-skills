@@ -1,6 +1,6 @@
 ---
 name: aposd-audit
-description: Countable design evidence: pass-through tallies, duplication, doc gaps, naming violations, and exceptions across 5 scored dimensions. Not for subjective judgment — use aposd-critique instead.
+description: "Countable design evidence: pass-through tallies, duplication, doc gaps, naming violations, and exceptions across 5 scored dimensions. Not for subjective judgment — use aposd-critique instead."
 keywords: [design, audit, aposd, refactoring, code-quality, static-analysis]
 scope_max_input: unlimited
 scope_max_output: unlimited
