@@ -25,13 +25,15 @@ Principles-based design evaluation from *A Philosophy of Software Design, 2nd Ed
 
 ## Setup
 
+0. **Determine the skill directory.** Find this skill's `location` field in the available_skills section of the system prompt. Let `<SKILL_DIR>` be the directory containing `SKILL.md` (i.e., `dirname(location)`). All script and reference paths below are relative to `<SKILL_DIR>`.
+
 1. **Resolve the target** to a concrete file path or module name. If the target does not exist or is empty, report "Target not found or empty" and exit the critique (no findings to evaluate). Scan **all** files in the target — no sampling. For large targets (>50 files), use sub-agents to parallelize the scan across directory groups.
 
-**Pre-check:** Verify `scripts/critique-storage.mjs` is available. If not found, set `persist=false` and skip all persistence steps. Continue the critique without snapshots.
+**Pre-check:** Verify `<SKILL_DIR>/scripts/critique-storage.mjs` exists. If not found, set `persist=false` and skip all persistence steps. Continue the critique without snapshots.
 
 2. **Compute the slug** for persistence and trend tracking:
    ```bash
-   node scripts/critique-storage.mjs slug "<resolved-path>"
+   node <SKILL_DIR>/scripts/critique-storage.mjs slug "<resolved-path>"
    ```
    Keep it. If the command exits non-zero, skip persistence and trend for this run, but continue the critique.
 
@@ -79,7 +81,7 @@ Launch two independent assessments. **Neither may see the other's output.** If s
 
 #### Assessment A: Strategic Thinker Review
 
-Evaluate the code as the Strategic Thinker persona would. Assess each of the 18 design principles as pass / at risk / violate, with cited code evidence (file:line:pattern). See `references/principles.md` for the full framework.
+Evaluate the code as the Strategic Thinker persona would. Assess each of the 18 design principles as pass / at risk / violate, with cited code evidence (file:line:pattern). See `<SKILL_DIR>/references/principles.md` for the full framework.
 
 **Evidence requirement:** Every assessment must include file:line:code evidence. "Strategic Over Tactical: PASS — UserRepository (l12) extracts db logic into a module, reducing change amplification." Not just "PASS."
 
@@ -223,7 +225,7 @@ Skip this step if the Setup slug was null (vague or root-level target).
 
    ```bash
    APOSD_CRITIQUE_META='{"target":"<user phrasing>","total_score":<X>,"p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}' \
-     node scripts/critique-storage.mjs write <slug> <body-file>
+     node <SKILL_DIR>/scripts/critique-storage.mjs write <slug> <body-file>
    ```
    The helper prints the absolute path it wrote.
 
@@ -231,7 +233,7 @@ Skip this step if the Setup slug was null (vague or root-level target).
 
 5. **Read the trend** for context:
    ```bash
-   node scripts/critique-storage.mjs trend <slug> 5
+   node <SKILL_DIR>/scripts/critique-storage.mjs trend <slug> 5
    ```
    This returns a JSON array of the last 5 frontmatter entries (including the one you just wrote).
 
@@ -301,7 +303,7 @@ After presenting, tell the user:
 
 | Problem | Cause | Fix |
 |---------|-------|-----|
-| Script dependency fails (`scripts/critique-storage.mjs` not found) | Skill is symlinked without the scripts directory | Skip persistence. Report "Snapshot skipped (scripts not available)". Continue the critique. |
+| Script dependency fails (`<SKILL_DIR>/scripts/critique-storage.mjs` not found) | Skill is symlinked without the scripts directory | Skip persistence. Report "Snapshot skipped (scripts not available)". Continue the critique. |
 | Sub-agents unavailable for dual assessment | Environment doesn't support sub-agents | Run sequentially: complete Assessment A first, then Assessment B, then synthesize. Report "degraded (sequential)". |
 | Slug computation fails (non-zero exit) | Target is vague or root-level | Skip persistence and trend. Continue the critique without snapshot. |
 | Target has 200+ files | Large scan area | Use sub-agents to parallelize across directory groups. Report total files scanned. |
@@ -334,6 +336,6 @@ After presenting, tell the user:
 
 ## Related
 
-- [aposd](skills/aposd/SKILL.md) — Always-on behavioral rules
-- [aposd-audit](skills/aposd-audit/SKILL.md) — Design audit command
+- [aposd](../aposd/SKILL.md) — Always-on behavioral rules
+- [aposd-audit](../aposd-audit/SKILL.md) — Design audit command
 - [references/](references/) — Extended troubleshooting

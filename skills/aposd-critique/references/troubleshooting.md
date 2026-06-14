@@ -2,7 +2,7 @@
 
 | Problem | Cause | Fix |
 |---------|-------|-----|
-| Script dependency fails (`scripts/critique-storage.mjs` not found) | Skill is symlinked without the scripts directory | Skip persistence. Report "Snapshot skipped (scripts not available)". Continue the critique. |
+| Script dependency fails (`<SKILL_DIR>/scripts/critique-storage.mjs` not found) | Skill is symlinked without the scripts directory | Skip persistence. Report "Snapshot skipped (scripts not available)". Continue the critique. |
 | Sub-agents unavailable for dual assessment | Environment doesn't support sub-agents | Run sequentially: complete Assessment A first, then Assessment B, then synthesize. Report "degraded (sequential)". |
 | Slug computation fails (non-zero exit) | Target is vague or root-level | Skip persistence and trend. Continue the critique without snapshot. |
 | Target has 200+ files | Large scan area | Use sub-agents to parallelize across directory groups. Report total files scanned. |

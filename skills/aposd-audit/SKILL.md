@@ -360,8 +360,8 @@ See [examples/example-audit-report.md](examples/example-audit-report.md) for a c
 
 ## Related
 
-- [aposd](skills/aposd/SKILL.md) — Always-on behavioral rules
-- [aposd-critique](skills/aposd-critique/SKILL.md) — Design critique command
+- [aposd](../aposd/SKILL.md) — Always-on behavioral rules
+- [aposd-critique](../aposd-critique/SKILL.md) — Design critique command
 - [references/](references/) — Extended troubleshooting, common mistakes, edge cases
 - [scripts/](scripts/) — Audit report template
 - [examples/](examples/) — Copy-paste-ready workflow scripts and example reports

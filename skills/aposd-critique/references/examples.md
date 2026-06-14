@@ -7,7 +7,7 @@
 ### Setup
 
 ```bash
-node scripts/critique-storage.mjs slug "src/services/ShoppingCartService.java"
+node <SKILL_DIR>/scripts/critique-storage.mjs slug "src/services/ShoppingCartService.java"
 # Output: shopping-cart-service
 ```
 
@@ -115,5 +115,5 @@ node scripts/critique-storage.mjs slug "src/services/ShoppingCartService.java"
 ```bash
 # Compute trend score: 13/18 pass
 APOSD_CRITIQUE_META='{"target":"src/services/ShoppingCartService.java","total_score":13,"p0_count":0,"p1_count":1,"p2_count":2,"p3_count":0}' \
-  node scripts/critique-storage.mjs write shopping-cart-service /tmp/critique-body.md
+  node <SKILL_DIR>/scripts/critique-storage.mjs write shopping-cart-service /tmp/critique-body.md
 ```
