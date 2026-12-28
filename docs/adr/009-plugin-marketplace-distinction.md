@@ -23,7 +23,7 @@ Both files are required and serve different harnesses in the Claude Code plugin 
 | Marketplace discovery | Not used | Primary |
 | Owner attribution | Simple `author.name` | Full `owner.name` |
 | Category | Not present | `workflow` |
-| Skill paths | Listed explicitly | Referenced via `source: "./"` |
+| Skill paths | Listed explicitly | Listed explicitly, limits which skills load |
 
 ## Rationale
 

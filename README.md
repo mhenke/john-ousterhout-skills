@@ -64,7 +64,7 @@ npx skills add mhenke/john-ousterhout-skills
 From within Claude Code, add the marketplace and install:
 ```
 /plugin marketplace add mhenke/john-ousterhout-skills
-/plugin install john-ousterhout-skills@aposd-skills
+/plugin install aposd-skills@aposd-skills
 ```
 
 **Option C: Cursor**
