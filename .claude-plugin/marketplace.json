@@ -26,7 +26,12 @@
         "deep-modules",
         "information-hiding"
       ],
-      "category": "workflow"
+      "category": "workflow",
+      "skills": [
+        "./skills/aposd",
+        "./skills/aposd-critique",
+        "./skills/aposd-audit"
+      ]
     }
   ]
 }

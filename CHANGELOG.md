@@ -8,6 +8,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 - Plugin install command in README used the repository name; the plugin is named `aposd-skills`
 - Skill paths in `.claude-plugin/plugin.json` now start with `./`, as Claude Code requires
+- Plugin install no longer loads the internal `create-release-workflow` skill
 
 ## [v0.2.2] — 2026-05-25
 

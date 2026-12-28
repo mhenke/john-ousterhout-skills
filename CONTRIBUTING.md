@@ -26,7 +26,7 @@ agents/aposd-agent.md              # Agent behavioral profile design artifact
 ### Add a new skill
 
 1. Create `skills/<name>/SKILL.md` with frontmatter.
-2. Add the path to `.claude-plugin/plugin.json` `skills` array.
+2. Add the path to the `skills` arrays in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. Claude Code loads only the skills listed in `marketplace.json`. Leave internal skills out of both.
 3. Update `.claude-plugin/marketplace.json` keywords/description if applicable.
 4. Add reference files to `skills/<name>/references/` if the skill needs them.
 5. Document the install path in `README.md`.
